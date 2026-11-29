@@ -1,6 +1,5 @@
-/* transport.h — one WebSocket to the game server. transport_native.c is on
- * webc (src/net); a browser build will add transport_web.c on
- * emscripten/websocket.h behind the same interface.
+/* transport.h — one WebSocket to the game server (transport.c, on webc:
+ * native and browser behind the same interface).
  *
  * Callbacks may run on another thread (webc's network thread on native).
  * Hand events to the thread that owns the game before touching it.

@@ -7,8 +7,8 @@ game played against the Phoenix server in `../backend`. See `../SCRIBBLE_PLAN.md
 
 - Targets: `wobble` (the app, `src/main.c` + `src/canvas.c`), `wobble_bot`
   (headless bots, `src/bot.c`), `game_test` (`tests/game_test.c`)
-- Layers: `src/net/` is webc, copied from the chat project (keep it in sync
-  rather than forking it); `src/json.c` also comes from chat; `src/phx.c` and
+- Layers: `deps/webc.h` (from cbase) is the WebSocket client, used only by
+  `src/transport.c`; `src/json.c` comes from chat; `src/phx.c` and
   `src/game.c` are the core (no I/O, no Raven); only `main.c` and `canvas.c`
   touch Raven
 - Platforms: macOS, Linux, Windows (the bot is POSIX only)

@@ -1641,16 +1641,21 @@ return {
   },
   cbase = {
     branch = "master",
-    commit = "4e23ebce039a592d8cc575d3740e79e4326625d6",
+    commit = "ea2660a585b3806d911bc058df6b9effaf547a35",
     dest = "deps",
     files = {
       {
         path = "deps/base.h",
         sha256 = "88644d775c94a9bb48a182da500677fca0b46fc1eaf859776dfd9a03be37dd50",
       },
+      {
+        path = "deps/webc.h",
+        sha256 = "6c83bbf381caa0877cb19d622a35c81cfeb8390d00c2b35d0b753c61e7212f0a",
+      },
     },
     spec_files = {
       "lib/base.h",
+      "webc/webc.h",
     },
     url = "https://github.com/timwmillard/cbase.git",
   },

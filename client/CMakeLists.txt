@@ -56,14 +56,15 @@ if(NOT MSVC)
 endif()
 
 # The game core and its transport: everything but the UI, shared by the app,
-# the bot and the tests. Natively the transport is on webc; in the browser it
-# is the browser's own WebSocket.
+# the bot and the tests. The transport is on webc (deps/webc.h, implemented
+# in deps.c): the OS's TLS natively, the browser's own WebSocket on the web.
 add_library(wobble_core STATIC
     src/deps.c
     src/json.c
     src/phx.c
     src/game.c
     src/link.c
+    src/transport.c
 )
 target_include_directories(wobble_core PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_compile_options(wobble_core PRIVATE ${WARNINGS})
@@ -71,36 +72,17 @@ if(NOT MSVC)
     target_link_libraries(wobble_core PUBLIC m)
 endif()
 
+# What webc's backend links against on each platform.
 if(EMSCRIPTEN)
-    target_sources(wobble_core PRIVATE src/transport_web.c)
     target_link_options(wobble_core PUBLIC "-lwebsocket.js")
+elseif(APPLE)
+    target_link_libraries(wobble_core PUBLIC "-framework Network"
+        "-framework Security" "-framework CoreFoundation")
+elseif(WIN32)
+    target_link_libraries(wobble_core PUBLIC ws2_32 secur32 crypt32 bcrypt)
 else()
-    # net (webc): HTTP and WebSocket client on the operating system's TLS,
-    # copied from the chat project. net_conn.c picks the backend; this only
-    # adds what each one links against.
-    add_library(net STATIC
-        src/net/net_sys.c
-        src/net/net_url.c
-        src/net/net_conn.c
-        src/net/ws.c
-        src/net/ws_proto.c
-        src/net/http.c
-        src/net/http_proto.c
-        src/net/sse.c
-    )
-    target_include_directories(net PUBLIC ${CMAKE_SOURCE_DIR}/src)
-    target_compile_options(net PRIVATE ${WARNINGS})
-    if(APPLE)
-        target_link_libraries(net PUBLIC "-framework Network"
-            "-framework Security")
-    elseif(WIN32)
-        target_link_libraries(net PUBLIC ws2_32 secur32 bcrypt)
-    else()
-        target_link_libraries(net PUBLIC ${CMAKE_DL_LIBS} pthread)
-    endif()
-
-    target_sources(wobble_core PRIVATE src/transport_native.c)
-    target_link_libraries(wobble_core PUBLIC net)
+    # libssl is dlopen()ed at run time (NET_LIBSSL overrides which one).
+    target_link_libraries(wobble_core PUBLIC ${CMAKE_DL_LIBS} pthread)
 endif()
 
 add_executable(${PROJECT_NAME}

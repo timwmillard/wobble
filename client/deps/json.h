@@ -3,7 +3,7 @@
  * are `string` slices. Objects, arrays, strings (escapes and \u
  * surrogates), numbers, true / false / null.
  *
- * Single file, stb-style. Needs base.h (lib/base.h). In exactly one C file:
+ * Single file, stb-style. Needs base.h. In exactly one C file:
  *
  *    #define JSON_IMPLEMENTATION
  *    #include "json.h"

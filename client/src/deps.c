@@ -4,3 +4,7 @@
 
 #define WEBC_IMPLEMENTATION
 #include "webc.h"
+
+#define JSON_IMPLEMENTATION
+#define PHX_JSON_IMPLEMENTATION
+#include "phx_json.h"

@@ -6,7 +6,7 @@
 #include <string.h>
 
 #include "json.h"
-#include "phx.h"
+#include "phx_json.h"
 
 #define CLIENT_ID "wobble-raven/0.1"
 
@@ -83,14 +83,6 @@ static void copy_str(char *dst, usize cap, string s) {
 
 static arena *snap(game *g) {
    return &g->snap[g->snap_cur];
-}
-
-static int json_int(json *j, int fallback) {
-   return (j && j->type == JSON_NUMBER) ? (int)j->number : fallback;
-}
-
-static bool json_bool(json *j) {
-   return j && j->type == JSON_BOOL && j->boolean;
 }
 
 /* Chat */

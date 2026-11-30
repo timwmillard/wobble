@@ -1640,22 +1640,27 @@ return {
     url = "https://github.com/oscar-soirey/Raven.git",
   },
   cbase = {
-    branch = "master",
-    commit = "ea2660a585b3806d911bc058df6b9effaf547a35",
     dest = "deps",
+    dev = "/Users/tim/cprogs/cbase",
     files = {
       {
         path = "deps/base.h",
-        sha256 = "88644d775c94a9bb48a182da500677fca0b46fc1eaf859776dfd9a03be37dd50",
+      },
+      {
+        path = "deps/json.h",
+      },
+      {
+        path = "deps/phx_json.h",
       },
       {
         path = "deps/webc.h",
-        sha256 = "6c83bbf381caa0877cb19d622a35c81cfeb8390d00c2b35d0b753c61e7212f0a",
       },
     },
     spec_files = {
       "lib/base.h",
       "webc/webc.h",
+      "webc/json.h",
+      "webc/phx_json.h",
     },
     url = "https://github.com/timwmillard/cbase.git",
   },

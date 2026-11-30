@@ -6,7 +6,8 @@ return {
         'timwmillard/cbase',
         subdir = '',
         flatten = true,
-        files = { 'lib/base.h', 'webc/webc.h' },
+        dev = '~/cprogs/cbase',
+        files = { 'lib/base.h', 'webc/webc.h', 'webc/json.h', 'webc/phx_json.h' },
     },
     {
         'oscar-soirey/Raven',

@@ -7,7 +7,7 @@
 
 #include "game.h"
 #include "json.h"
-#include "phx.h"
+#include "phx_json.h"
 
 static int failures;
 

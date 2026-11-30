@@ -60,8 +60,6 @@ endif()
 # in deps.c): the OS's TLS natively, the browser's own WebSocket on the web.
 add_library(wobble_core STATIC
     src/deps.c
-    src/json.c
-    src/phx.c
     src/game.c
     src/link.c
     src/transport.c

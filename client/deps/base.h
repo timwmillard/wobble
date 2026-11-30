@@ -454,6 +454,9 @@ const char *sb_cstr(string_builder *sb); // null-terminated view
 
 // >>implementation
 #ifdef BASE_IMPLEMENTATION
+// Once per translation unit, even when another header includes base.h again.
+#ifndef BASE_IMPLEMENTED
+#define BASE_IMPLEMENTED
 
 #include <ctype.h>
 #include <stdio.h>
@@ -1281,4 +1284,5 @@ const char *sb_cstr(string_builder *sb) {
    return sb->data;
 }
 
-#endif
+#endif // BASE_IMPLEMENTED
+#endif // BASE_IMPLEMENTATION

@@ -61,6 +61,7 @@ static const rvn_schema_attribute_t g_widget[] = {
 	T("AccessibleDescription", "A longer explanation, read after the name."),
 	C("AccessibleRole", "Auto|None|Group|Text|Heading|Link|Button|ToggleButton|CheckBox|RadioButton|Slider|ProgressBar|SpinButton|TextField|Document|ComboBox|List|ListItem|Tree|TreeItem|Table|MenuBar|Menu|MenuItem|TabList|Tab|TabPanel|Toolbar|StatusBar|Dialog|Alert|Image|Canvas|Separator|ScrollBar|Pane", "What the widget is for a screen reader."),
 	B("AccessibleHidden", "Hidden from screen readers, with what it contains (decoration)."),
+	C("Remember", "Default|Always|Never|true|false", "Whether the state of the widget (a named Splitter, TabView, Table, TreeView, DockArea...) comes back at the next launch with its remembered window; Never (false) leaves it and what it contains out, Always (true) also keeps the offset of a ScrollBox."),
 };
 
 /* ---- the place of a widget in its parent ---- */
@@ -156,6 +157,7 @@ static const rvn_schema_attribute_t g_window[] = {
 	B("Transparent", "The window can be seen through where nothing is drawn (needs a compositing window system)."),
 	C("Backdrop", "None|Transparent|Blur|Acrylic|Mica", "What the system shows behind a window that is seen through: the desktop as it is, blurred, or a material of Windows 11."),
 	C("Theme", "Default|Dark|Light|GlassDark|GlassLight|HighContrastDark|HighContrastLight", "Theme of this window only (its content, island, menus and background): a name, or a theme file; the other windows keep the one of the application. Default: the one of the application."),
+	T("Remember", "A key: the window comes back at the next launch with the size, place and maximized state the user left it in, and its named widgets as they were (Rwindow_set_remember)."),
 };
 
 static const rvn_schema_attribute_t g_box[] = { N("Spacing", "Space between the children.") };
@@ -219,6 +221,7 @@ static const rvn_schema_attribute_t g_label[] = {
 	F("Font", "Font file, or \"monospace\"."),
 	B("Markdown", "The text is Markdown: headings, emphasis, lists, quotes, code, tables, links."),
 	B("Selectable", "The text can be selected with the mouse and copied, as on a web page."),
+	B("Mermaid", "Markdown: the ```mermaid blocks are drawn as diagrams (default true); false shows them as code."),
 };
 static const rvn_schema_attribute_t g_button[] = {
 	T("Text", "The text of the button."),
@@ -308,7 +311,14 @@ static const rvn_schema_attribute_t g_date_picker[] = {
 	C("FirstDayOfWeek", "Sunday|Monday|Saturday", "The day the weeks of the calendar start with (or 0 to 6)."),
 	T("Format", "How the date is written: YYYY, MM, M, DD, D, MMMM, MMM, dddd, ddd; default YYYY-MM-DD."),
 	T("TimeZone", "The time zone of the date for Rdate_picker_get_instant: \"Europe/Paris\"; empty: the zone of the system."),
-	A("OnChanged", "Action fired when the user chooses a date."),
+	C("SelectionMode", "Single|Range", "One date (default) or a range of two: a first and a last day."),
+	T("Selection", "The range, \"YYYY-MM-DD/YYYY-MM-DD\" (first and last day included); empty: none."),
+	N("Months", "The months the calendar shows side by side, 1 to 3; 0 (default): 2 for a range, 1 for a date."),
+	N("MinDays", "The fewest days of a range the user chooses, both ends counted; 0: no limit."),
+	N("MaxDays", "The most days of a range the user chooses, both ends counted; 0: no limit."),
+	T("Placeholder", "Shown, dimmed, while a range picker has no range."),
+	L("Presets", "Presets of a range in a column of the calendar: Today, Yesterday, Last7Days, Last30Days, ThisMonth, LastMonth."),
+	A("OnChanged", "Action fired when the user chooses a date, or a whole range."),
 };
 static const rvn_schema_attribute_t g_time_picker[] = {
 	T("Time", "The time, \"HH:MM\" or \"HH:MM:SS\"."),
@@ -495,6 +505,12 @@ static const rvn_schema_attribute_t g_diff_view[] = {
 	C("Language", "None|C|C++|C#|Java|JavaScript|TypeScript|Python|Rust|GLSL|JSON|CSS|XML|HTML", "Colors the code; by default guessed from the extension of the names."),
 	A("OnClicked", "Action fired when a line or its number is clicked."),
 };
+static const rvn_schema_attribute_t g_mermaid_view[] = {
+	T("Text", "The diagram, in the language of Mermaid (or the text inside the element, best in a CDATA section)."),
+	F("Source", "A file holding the diagram (.mmd)."),
+	C("Fit", "Width|None|Contain", "Scaled down to the width (Width, the default), its own size (None), or scaled to fill the widget (Contain)."),
+	N("Zoom", "A factor on the size of the diagram (1)."),
+};
 static const rvn_schema_attribute_t g_header_bar[] = {
 	T("Title", "Text of the bar."),
 	C("Buttons", "All|None|Close|Close,Minimize|Close,Maximize", "The window buttons the bar shows."),
@@ -644,6 +660,7 @@ static const rvn_schema_tag_t g_tags[] = {
 	TAG("SystemWebView", g_system_web_view, "A web page shown by the engine of the system (WKWebView on macOS and iOS) over the widget; elsewhere a message."),
 	TAG_PLAIN("Custom", "A widget painted and measured by the application."),
 	TAG("TextEditor", g_text_editor, "Text of several lines: notes, code."),
+	TAG("MermaidView", g_mermaid_view, "A diagram written in Mermaid (flowchart, sequence, state, pie), drawn natively."),
 	TAG("DiffView", g_diff_view, "The differences between two texts or files, or a patch: one column or side by side, unchanged lines folded, the words that changed marked."),
 	TAG("HeaderBar", g_header_bar, "The title bar of a window with a custom header; holds any widgets."),
 	TAG("FileBrowser", g_file_browser, "Folders and files to choose from."),

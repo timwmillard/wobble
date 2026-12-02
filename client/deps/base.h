@@ -90,8 +90,10 @@ void arena_release(arena *a);
 // Allocate-and-format into the arena, returning a NUL-terminated C string.
 // (Unlike libc sprintf, the arena owns the buffer, so it is returned rather
 // than passed in. For pointer+length in one value, use string_from below.)
-char *arena_sprintf(arena *a, const char *fmt, ...) PRINTF_LIKE(2, 3);
-char *arena_vsprintf(arena *a, const char *fmt, va_list args) PRINTF_LIKE(2, 0);
+PRINTF_LIKE(2, 3)
+char *arena_sprintf(arena *a, const char *fmt, ...);
+PRINTF_LIKE(2, 0)
+char *arena_vsprintf(arena *a, const char *fmt, va_list args);
 
 // Temp (scratch) scopes — checkpoint the arena, do throwaway work, then roll
 // back to the mark, reclaiming everything allocated in between. Anything you
@@ -218,8 +220,10 @@ string string_view(const char *cstr);                   // strlen-terminated
 string string_view_bytes(const char *bytes, usize len); // explicit length
 
 // Owned copies — bytes are duplicated into the arena.
-string stringf(arena *a, const char *fmt, ...) PRINTF_LIKE(2, 3);
-string vstringf(arena *a, const char *fmt, va_list args) PRINTF_LIKE(2, 0);
+PRINTF_LIKE(2, 3)
+string stringf(arena *a, const char *fmt, ...);
+PRINTF_LIKE(2, 0)
+string vstringf(arena *a, const char *fmt, va_list args);
 string string_from(arena *a, const char *cstr); // null-terminated C string
 string string_from_bytes(arena *a, const char *bytes, usize len);
 string string_dup(arena *a, string s); // copy of an existing slice
@@ -437,9 +441,10 @@ void sb_push(string_builder *sb, char c);
 void sb_append(string_builder *sb, string s);
 void sb_append_from(string_builder *sb, const char *cstr);
 void sb_append_from_bytes(string_builder *sb, const char *bytes, usize len);
-void sb_appendf(string_builder *sb, const char *fmt, ...) PRINTF_LIKE(2, 3);
-void sb_vappendf(string_builder *sb, const char *fmt, va_list args)
-    PRINTF_LIKE(2, 0);
+PRINTF_LIKE(2, 3)
+void sb_appendf(string_builder *sb, const char *fmt, ...);
+PRINTF_LIKE(2, 0)
+void sb_vappendf(string_builder *sb, const char *fmt, va_list args);
 void sb_push_rune(string_builder *sb, rune r); // invalid r => U+FFFD
 void sb_reset(string_builder *sb);             // len = 0, keep capacity
 
@@ -1025,7 +1030,7 @@ string string_read_file(arena *a, const char *path) {
 // overlongs, surrogates and codepoints above U+10FFFF; C0, C1 and F5..FF
 // never appear.
 static usize utf8_step(const u8 *p, usize len, rune *out, bool *ok,
-                             usize *missing) {
+                       usize *missing) {
    u8 b0 = p[0];
    *missing = 0;
    if (b0 < 0x80) {
@@ -1182,8 +1187,8 @@ bool rune_iter_next(rune_iter *it) {
    }
    bool ok;
    usize missing;
-   it->size = utf8_step((const u8 *)it->s.data + it->pos,
-                              it->s.len - it->pos, &it->r, &ok, &missing);
+   it->size = utf8_step((const u8 *)it->s.data + it->pos, it->s.len - it->pos,
+                        &it->r, &ok, &missing);
    return true;
 }
 

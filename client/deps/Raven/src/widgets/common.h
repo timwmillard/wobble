@@ -71,6 +71,7 @@ extern const rvn_widget_class_t rvn_class_map_view;
 extern const rvn_widget_class_t rvn_class_carousel;
 extern const rvn_widget_class_t rvn_class_system_web_view;
 extern const rvn_widget_class_t rvn_class_diff_view;
+extern const rvn_widget_class_t rvn_class_mermaid_view;
 
 /** Internal class types, outside of the public enum. */
 #define RVN_WIDGET_INTERNAL_COMBO_LIST ((RWidgetType)((int)R_WIDGET_LAST_ + 1))
@@ -87,6 +88,25 @@ int  rvn_date_parse(const char* text, int* year, int* month, int* day);
 /** The name of a month or of a day: the locale's (keys Raven.Month1.., Raven.Day0..) or English. */
 const char* rvn_date_month_name(int month);
 const char* rvn_date_day_name(int weekday);
+
+/* ---- widgets/date_picker.c: a date picker and its calendar as a screen reader sees them ---- */
+#define RVN_CALENDAR_ITEM_SELECTED 1u
+#define RVN_CALENDAR_ITEM_DISABLED 2u
+#define RVN_CALENDAR_ITEM_FOCUSED  4u
+#define RVN_CALENDAR_ITEM_PRESET   8u
+/** The value of the field: the date as shown, or the range spoken ("from 12 March 2026 to 18 March 2026"). */
+void rvn_date_picker_describe(const rvn_widget_t* picker, char* out, size_t size);
+int  rvn_date_picker_is_range_picker(const rvn_widget_t* picker);
+/** The items of an open calendar: its presets, then the days of the months shown. */
+int  rvn_calendar_item_count(const rvn_widget_t* calendar);
+/** The name ("Thursday 12 March 2026"), the rectangle in the calendar and RVN_CALENDAR_ITEM_* of an item; R_FALSE past the last one. */
+int  rvn_calendar_item_info(const rvn_widget_t* calendar, int item, char* name, size_t size, rvn_rect_t* rect, uint32_t* flags);
+/** The item at a point of the calendar, -1: none. */
+int  rvn_calendar_item_at(const rvn_widget_t* calendar, float x, float y);
+/** Chooses an item as a click does. */
+void rvn_calendar_item_press(rvn_widget_t* calendar, int item);
+/** The range the calendar shows (the one being chosen, else the one chosen), spoken; "" for none. */
+void rvn_calendar_describe(const rvn_widget_t* calendar, char* out, size_t size);
 
 /** Panels sharing Rpanel_set_spacing start with this layout. */
 typedef struct rvn_spaced_panel_t {
@@ -313,6 +333,15 @@ rvn_rect_t rvn_diff_view_row_rect(rvn_widget_t* widget, int row);
 /** "added line 12: return 0;", "removed line 7: ...; added line 7: ...", "40 unchanged lines, folded". */
 void rvn_diff_view_describe_row(rvn_widget_t* widget, int row, rvn_text_t* out);
 int rvn_diff_view_row_is_fold(rvn_widget_t* widget, int row);
+
+/* ---- widgets/mermaid_view.c: Mermaid diagrams, for the view and the Markdown ---- */
+struct rvn_mm_t;
+/** Lays a diagram out in a font and a size; `bold` receives the bold of the font (for the painting). */
+void rvn_mermaid_layout(struct rvn_mm_t* mm, Rid font, float size, Rid* bold);
+/** The colors of the slots of a scene (RVN_MM_C_COUNT_ of them), from the theme of a widget or the theme of the diagram. */
+void rvn_mermaid_colors(const rvn_widget_t* widget, const struct rvn_mm_t* mm, rvn_color_t* colors);
+/** Paints a laid out diagram with its top left corner at (x, y), at a scale. */
+void rvn_mermaid_paint(const struct rvn_mm_t* mm, RPainter* painter, float x, float y, float scale, const rvn_color_t* colors, Rid font, Rid bold);
 /** Closes PDFium when a PdfView opened it (widgets/pdf_view.c). */
 void rvn_pdf_shutdown(void);
 /** Releases what the file dialogs remember (widgets/dialogs.c). */
@@ -359,6 +388,12 @@ const char* rvn_md_link(const rvn_md_t* md, int link);
 int rvn_md_link_count(const rvn_md_t* md);
 /** The text without its marks, appended to `out`. */
 void rvn_md_plain_text(const rvn_md_t* md, rvn_text_t* out);
+/** Draws the ```mermaid blocks as diagrams (on after parsing) or as code. */
+void rvn_md_set_mermaid(rvn_md_t* md, int enabled);
+/** How many diagrams the last layout placed. */
+int rvn_md_diagram_count(const rvn_md_t* md);
+/** How many diagrams a Markdown label shows (tests). */
+int rvn_label_diagram_count(rvn_widget_t* widget);
 /*
  * Selection of a selectable label, as offsets into the text shown
  * (rvn_md_text): the offset at a point of the laid out text (the nearest
@@ -596,6 +631,11 @@ void rvn_paint_composition_underline(RPainter* painter, float x0, float x1, floa
 	float baseline, rvn_color_t color);
 void rvn_textedit_paint(rvn_textedit_t* edit, const rvn_widget_t* widget, RPainter* painter,
 	rvn_rect_t area, Rid font, float size, rvn_color_t color, int focused);
+/** The word at a byte offset, as a double click selects it (from == to: none; a password has none). */
+void rvn_textedit_word_at(const rvn_textedit_t* edit, int offset, int* from, int* to);
+/** After rvn_textedit_paint of a field with the focus: where its selection ends are, for the handles of a finger (widget/text_touch.c). */
+void rvn_textedit_touch_ends(const rvn_textedit_t* edit, const rvn_widget_t* widget, RPainter* painter,
+	rvn_rect_t area, Rid font, float size);
 
 /* ---------------------------------------------------------------------------
  *  Looks of the editors drawn on a canvas: NodeGraph, Timeline (canvas_look.c)

@@ -2,12 +2,12 @@
 return {
   Raven = {
     branch = "main",
-    commit = "0151adfbe5eee222376fe10a91ad190cf1bdac1f",
+    commit = "324dc1b03b4420cb8bfefb99cfc06e48cde089dc",
     dest = "deps/Raven",
     files = {
       {
         path = "deps/Raven/CMakeLists.txt",
-        sha256 = "e69e4fc6c68acd37cc5578c3ff40192f5c728d0c6e3d4ce613690b4dea2ba95c",
+        sha256 = "0b4996fe60eb871a997e5e0779800cac66c8c7a8aa7aa9044d5a76c79ef78e40",
       },
       {
         path = "deps/Raven/LICENSE",
@@ -75,7 +75,7 @@ return {
       },
       {
         path = "deps/Raven/include/raven/raven_controls.h",
-        sha256 = "09aa68683944d42127130aaabf4a8ee4f39b92fe6f5736d7ea6e504c5e06091b",
+        sha256 = "8a9b94d2d12b6fa1fe5bef4a9bef267e7977c0b3d6fddc599c6c5a818789de54",
       },
       {
         path = "deps/Raven/include/raven/raven_core.h",
@@ -135,7 +135,7 @@ return {
       },
       {
         path = "deps/Raven/include/raven/raven_text_editor.h",
-        sha256 = "9af0085b026a5b75e08dbdc34c6aefc59b1cff72e1983bf642caa64e3d66d8ce",
+        sha256 = "32c43509a4034f8d2dfa4717a8e5ba44ad5d2b720ff5fa69298dd53334da323c",
       },
       {
         path = "deps/Raven/include/raven/raven_tools.h",
@@ -155,11 +155,11 @@ return {
       },
       {
         path = "deps/Raven/include/raven/raven_widget.h",
-        sha256 = "dc1fc71772c97ea5a35715d323de89cc68b4ca9547cb379b122ee4771315fadf",
+        sha256 = "62ec3718cfb7d0184a3c3a54dcb6319caed00866812c2386d4424d0275d413c4",
       },
       {
         path = "deps/Raven/include/raven/raven_window.h",
-        sha256 = "3117fdfb94dab51ce85a5249944ec013235053fa75203e266d9d01c3e8222b55",
+        sha256 = "00f0d2c5d7924681b1dd310ef0470e2bbaa41752a946ce965db5bcc825200ddf",
       },
       {
         path = "deps/Raven/include/raven/raven_xml.h",
@@ -171,11 +171,11 @@ return {
       },
       {
         path = "deps/Raven/src/core/accessibility.c",
-        sha256 = "f47f13e201f986a470192dc0096799f50b06423b65af27eeef49d245c3bc10dc",
+        sha256 = "b02ac93f2f71b410478d90d30a519f9a4eb02894bd00709a64da33cc374f91ad",
       },
       {
         path = "deps/Raven/src/core/accessibility.h",
-        sha256 = "145703ac712077a04ae9ebe165dd1978310d0d5f9c59133740061a153f6e44c0",
+        sha256 = "ea01a131f2cc161dbf5ca055d28cf70aa857f98c24f7cf7636a6155eb5670bda",
       },
       {
         path = "deps/Raven/src/core/accessibility_touch.c",
@@ -187,11 +187,11 @@ return {
       },
       {
         path = "deps/Raven/src/core/context.c",
-        sha256 = "4a30b2e34bcccdfd60dbfeff7d68a7d331416156c3a69686ac305ee6c9ac81a5",
+        sha256 = "31f9faa147c11da617310bd9b3aad3a862ad7dcd66aec45118d4a20f845ef20c",
       },
       {
         path = "deps/Raven/src/core/context.h",
-        sha256 = "f7829cbccccfac39675d8ac04f4157608d15f8b0bea9501077948ce365668b5c",
+        sha256 = "c36fd0e1ef04d5f56e84b276f25eb5bf9592a7084cac9d84d71a4d9d0e66f3c7",
       },
       {
         path = "deps/Raven/src/core/deflate.c",
@@ -343,7 +343,7 @@ return {
       },
       {
         path = "deps/Raven/src/platform/atspi.c",
-        sha256 = "5eaebb5492a8e4a33955890a5374e4b3dfabedd86adf9ba8ec8141635ec00acd",
+        sha256 = "f1847adfebcef02c7bd2fd54bcb7977fa03613352432544da09eb8085a7772b5",
       },
       {
         path = "deps/Raven/src/platform/atspi.h",
@@ -351,7 +351,7 @@ return {
       },
       {
         path = "deps/Raven/src/platform/cocoa/cocoa_platform.m",
-        sha256 = "f0e93cdb6274abebdf1c459b2eff983452c24bdff75ccac83c46052ef6b76204",
+        sha256 = "2c784ec0a56a87280ccabd0fac7557a3ad4602adc14d0afaec73747fd4027584",
       },
       {
         path = "deps/Raven/src/platform/cocoa/cocoa_print.m",
@@ -363,11 +363,11 @@ return {
       },
       {
         path = "deps/Raven/src/platform/emscripten/emscripten_accessibility.c",
-        sha256 = "77d81a04e18c4b31ec880234ed2849f9eb25f77bdf4d436127a1ff955ace8e86",
+        sha256 = "96be2133443dee481b278c0b861827d8f92bc97dd2598c05832c9f7ba3563309",
       },
       {
         path = "deps/Raven/src/platform/emscripten/emscripten_platform.c",
-        sha256 = "5dd0edfeea2ca5256c2b61ca0f50ac2b58e823b80cbd9a19c259d8615ad4362d",
+        sha256 = "2b5404932e2bc571bdc5295de599080a43dc711ba087a3f87d2950760442732d",
       },
       {
         path = "deps/Raven/src/platform/emscripten/emscripten_services.c",
@@ -447,7 +447,7 @@ return {
       },
       {
         path = "deps/Raven/src/platform/wayland/wayland_platform.c",
-        sha256 = "7f66637d1868e5f9485b06f5c0cc8f7f20c1b0bdfaeedf6f478ab7c4ec039f2f",
+        sha256 = "a8fe89b94d8096b2373795f531e832a6210751e85ba9848ba581cbe67a959de3",
       },
       {
         path = "deps/Raven/src/platform/wayland/wayland_protocols.h",
@@ -499,7 +499,7 @@ return {
       },
       {
         path = "deps/Raven/src/platform/win32/win32_uia.c",
-        sha256 = "330f529baa09f999c2de9e4fb1ff9542323e0c335173611a11c0e02640dcb719",
+        sha256 = "a62eef3ad29370ca30b19c397619677ac9d977672242c321dc958d0f5515d746",
       },
       {
         path = "deps/Raven/src/platform/win32/win32_uia.h",
@@ -847,7 +847,7 @@ return {
       },
       {
         path = "deps/Raven/src/resources/icons.c",
-        sha256 = "1728c9df9246119b1bb6eef5fd7de5d90bc6b4635a829b774fd01872cd85c4b2",
+        sha256 = "1f7583e8ebe5430d7f6b7d6d8af1cb462817265cbee5c0df20e4c0386f10a716",
       },
       {
         path = "deps/Raven/src/resources/mono_font.c",
@@ -903,7 +903,7 @@ return {
       },
       {
         path = "deps/Raven/src/script/script_raven.c",
-        sha256 = "70c2f74ebad9a900a3a1e73140750792023e8ee03809227ebdbfccbe19bd9c6e",
+        sha256 = "a67646b22fba3dd67bb749e5dfe61e0fbac6b64768444c6af864f9ffb8d4bfe2",
       },
       {
         path = "deps/Raven/src/script/script_raven.h",
@@ -927,11 +927,11 @@ return {
       },
       {
         path = "deps/Raven/src/widget/headless.c",
-        sha256 = "195138642b5c91dd347d17d320cc3aba98998a2b91d80947b47791c10a18e79e",
+        sha256 = "75b247f01ef124ca57275418c2638d028c64121b604c9d71497441f2d06586cb",
       },
       {
         path = "deps/Raven/src/widget/inspector.c",
-        sha256 = "1d604e5444f23daadd3bce1deb27025d9841ecc0a2b82435a72a4707a38bfc03",
+        sha256 = "735e0f81038cffb546ae86890ff33cc6e8fa1dfc37dd7ecbcb0ee6e180de4668",
       },
       {
         path = "deps/Raven/src/widget/layout.c",
@@ -947,7 +947,7 @@ return {
       },
       {
         path = "deps/Raven/src/widget/registry.c",
-        sha256 = "350f4140d6ba0847583bf4112432fbcc8507506ff71d151ef9ad1980c6070973",
+        sha256 = "948a8886149dea7996523a3f28b98d36d19336cb65526524283d63f7f5710ad0",
       },
       {
         path = "deps/Raven/src/widget/style.c",
@@ -975,11 +975,11 @@ return {
       },
       {
         path = "deps/Raven/src/widget/widget.h",
-        sha256 = "ae1ad133389280282ee37ea8744ffebae161fbdb80d99cf21f3e48cf0fca7e66",
+        sha256 = "0482f233f574f6fea0ff3f513a9959fcb61c49ba5e47b3b89d2a96db2f7c4011",
       },
       {
         path = "deps/Raven/src/widget/window.c",
-        sha256 = "14a233cbca771013a59217010fe341d21b2afcb291fa447739ac43660eb2b50d",
+        sha256 = "cda7f4d30bdb29c3f6813be69a0baa4f139c83288f209e094dc9b759d663ff27",
       },
       {
         path = "deps/Raven/src/widget/window_state.c",
@@ -1043,7 +1043,7 @@ return {
       },
       {
         path = "deps/Raven/src/widgets/common.h",
-        sha256 = "9e6c5b1fc0b6be2da38f3aeab276601323ec0abcc9e2ad3ef1978fd05902048f",
+        sha256 = "c86c0de4d5d43f72c1edd09f2d3d94864922a545d3ee778463b904340aa657a2",
       },
       {
         path = "deps/Raven/src/widgets/date_picker.c",
@@ -1099,7 +1099,7 @@ return {
       },
       {
         path = "deps/Raven/src/widgets/markdown.c",
-        sha256 = "e25acda4a2a4eb6f7819eb7728a7a6932f42cd18ccac074768383dc974b62781",
+        sha256 = "9a28ae967ec74510c2ae623405c89ddcd7d02178b40c3b18bd6c9c0e106807d4",
       },
       {
         path = "deps/Raven/src/widgets/menu.c",
@@ -1150,6 +1150,18 @@ return {
         sha256 = "86061331b86c6326683fc615a9486cdc531ec783bd2cd186c232f8e8311f4d64",
       },
       {
+        path = "deps/Raven/src/widgets/rich_text.c",
+        sha256 = "06308c44a080be056df21ec40d77ad61defe1838f7f7ee960d80bdb9ca1f24ce",
+      },
+      {
+        path = "deps/Raven/src/widgets/rich_text.h",
+        sha256 = "6296a767a890899e586ef6482ab114ec254301b6ce8dc4ab700cacd139d4977d",
+      },
+      {
+        path = "deps/Raven/src/widgets/rich_text_doc.c",
+        sha256 = "64466fd4e7a3cf395a78e768fe9654dac80303330ed51db0ac38fa66b800ae23",
+      },
+      {
         path = "deps/Raven/src/widgets/scroll_box.c",
         sha256 = "50a4e7cbb3218a2ee1a7977aeece21e5162062b7d725d9f631a11e017445ac4f",
       },
@@ -1191,7 +1203,11 @@ return {
       },
       {
         path = "deps/Raven/src/widgets/table.c",
-        sha256 = "b696b5cbba43330ddd0e37a1e81b488806c63b6cf9f63fc2533f71f364a53e7d",
+        sha256 = "1796f33aed2e7bf85f5c906feaf668d138914ebd912603f8004c4798266be6b2",
+      },
+      {
+        path = "deps/Raven/src/widgets/table.h",
+        sha256 = "515a898480e152d0d691228a5875497f0949fd4f739bd8974958be40d2ffe6e3",
       },
       {
         path = "deps/Raven/src/widgets/text_editor.c",
@@ -1220,6 +1236,10 @@ return {
       {
         path = "deps/Raven/src/widgets/toast.c",
         sha256 = "dcdd2e344a85e815694a103e32085b69d024e32727cc100185f286c16b6696f0",
+      },
+      {
+        path = "deps/Raven/src/widgets/tree_table.c",
+        sha256 = "a81617e70f09ce27b4a3c2a626763cd70e4de5049157c93530489f9fd177651a",
       },
       {
         path = "deps/Raven/src/widgets/tree_view.c",
@@ -1259,7 +1279,7 @@ return {
       },
       {
         path = "deps/Raven/src/xml/xml_schema.c",
-        sha256 = "c57a1f781335cc590bbc3c5f4668f74eef7c0973c9087a10e70dcd5e0c6e264b",
+        sha256 = "3e99d7abbce8a9f90aff950105481471ab174e1adb99cefa2fa8638a542eca9f",
       },
       {
         path = "deps/Raven/src/xml/xml_watch.c",
@@ -1296,6 +1316,10 @@ return {
       {
         path = "deps/Raven/third_party/lucide/icons/bell.svg",
         sha256 = "dbdcb73e110c7925e505b6b7a331f181e4fba0339ae12d3d916cf66079283680",
+      },
+      {
+        path = "deps/Raven/third_party/lucide/icons/bold.svg",
+        sha256 = "2bd6b1226b5a962c02cf08d784eab6e4f9e862ccad095acec99bed1110486fc1",
       },
       {
         path = "deps/Raven/third_party/lucide/icons/calendar.svg",
@@ -1342,6 +1366,10 @@ return {
         sha256 = "8a6694e254942c8f349ad603dd6272698ed87f3efe29c73e204caa8ef4ea1728",
       },
       {
+        path = "deps/Raven/third_party/lucide/icons/code.svg",
+        sha256 = "46a37a9a019bec269e0e1de14f42fa1d21827248651bbefe48b20ebdb85d24c2",
+      },
+      {
         path = "deps/Raven/third_party/lucide/icons/copy.svg",
         sha256 = "7dad075505307e180ca7536d02d849cab403f3bcdffc96ea6970e75f770a31b3",
       },
@@ -1386,6 +1414,18 @@ return {
         sha256 = "c6289d3ac7d30f06c9b383265313cceba0feaeac5e9c00e091b09c51dbb65c6d",
       },
       {
+        path = "deps/Raven/third_party/lucide/icons/heading-1.svg",
+        sha256 = "9dc31c6d2cd55dcbcf08cdb01267d8e09a5960edc1bd670103767c7bab4dc1a0",
+      },
+      {
+        path = "deps/Raven/third_party/lucide/icons/heading-2.svg",
+        sha256 = "55510364864d804e470cdd33d32c2b27e26d3545ac3242d883f047f65cdb8c85",
+      },
+      {
+        path = "deps/Raven/third_party/lucide/icons/heading-3.svg",
+        sha256 = "a3d83c6d8dded9bffbf88bae5fcbf8aa5b7d1d5d7a8f8b8c9efc8f8cfca075c7",
+      },
+      {
         path = "deps/Raven/third_party/lucide/icons/heart.svg",
         sha256 = "bbd2e753a818877d96adc24a94c8240ffebcb44a4c0c357a35715ddb4b8dbd74",
       },
@@ -1402,8 +1442,20 @@ return {
         sha256 = "e718a8c91a197551cf9c06c06e956f49e9f6e1f967414e18bad44f8591bcadb6",
       },
       {
+        path = "deps/Raven/third_party/lucide/icons/italic.svg",
+        sha256 = "f4f692bde69d282be6bf1c0d1a59e108c7012fffa4b3170cd7df818edc50afff",
+      },
+      {
         path = "deps/Raven/third_party/lucide/icons/link.svg",
         sha256 = "42577020345f96dfe42f4f8537a0a8a975bb227497d16b29face147cfe171197",
+      },
+      {
+        path = "deps/Raven/third_party/lucide/icons/list-ordered.svg",
+        sha256 = "6761577c20bfd18e15c7600d23dd8e878fc1b1018b24766b7664d91493836540",
+      },
+      {
+        path = "deps/Raven/third_party/lucide/icons/list.svg",
+        sha256 = "24eb11930e0267aadf09f25366cc0d5e1bd073c8c514f5f80b55ec9355266e52",
       },
       {
         path = "deps/Raven/third_party/lucide/icons/lock-open.svg",
@@ -1454,6 +1506,10 @@ return {
         sha256 = "24c5f7f3a579bace70e2e3af14e57400206914c539df48d70ec4c6311f98d0d7",
       },
       {
+        path = "deps/Raven/third_party/lucide/icons/quote.svg",
+        sha256 = "59b499c12b1aec1c55bfdade9d311b278d076933238a4832bfce3e6d842ba472",
+      },
+      {
         path = "deps/Raven/third_party/lucide/icons/redo-2.svg",
         sha256 = "c898d2a034dac53841595f05382793c1418b01004784e851b40acecb1344165a",
       },
@@ -1482,12 +1538,20 @@ return {
         sha256 = "abed29f703dbe77969e9fd03cd893b2d6a220719cf48527a85efb3c1d1c0eaae",
       },
       {
+        path = "deps/Raven/third_party/lucide/icons/square-code.svg",
+        sha256 = "0a176ec4ad222d7a1002c94e2fa0a0fc429f44854ce75ebaefbc91836e93dd60",
+      },
+      {
         path = "deps/Raven/third_party/lucide/icons/square.svg",
         sha256 = "c59b10bcff68f8c815f3879917fb2ea8917553759436fe6c06921112209b961f",
       },
       {
         path = "deps/Raven/third_party/lucide/icons/star.svg",
         sha256 = "b3b5608b4eeba47d8e7891abee0e9ad0a8df0646c6959b41ba3ec70c6212292f",
+      },
+      {
+        path = "deps/Raven/third_party/lucide/icons/strikethrough.svg",
+        sha256 = "52c6ce6b7ff2f7fe497ecdd78f480771f325cee8fde93516240aad5a1da2324c",
       },
       {
         path = "deps/Raven/third_party/lucide/icons/sun.svg",
@@ -1500,6 +1564,10 @@ return {
       {
         path = "deps/Raven/third_party/lucide/icons/triangle-alert.svg",
         sha256 = "e7085e962bf3d193ff3e1bb3b4d9699fa9f02c7154ec9fc2012942199708e6e8",
+      },
+      {
+        path = "deps/Raven/third_party/lucide/icons/underline.svg",
+        sha256 = "773fe5a5b634c32161e991a721d5e04d45e7fd8b37d6686ecdf25cd06e35d5dd",
       },
       {
         path = "deps/Raven/third_party/lucide/icons/undo-2.svg",
@@ -1666,12 +1734,12 @@ return {
   },
   cbase = {
     branch = "master",
-    commit = "d1548bacaed2676a3072514f623fdda336ae7e5c",
+    commit = "4fbf47ec7cd4b480bdc11436885625ea1f7f5c69",
     dest = "deps",
     files = {
       {
         path = "deps/base.h",
-        sha256 = "32261052f8034643cb59b07f116baf12beb7b8f8c0ac481b4e62bc35f468185b",
+        sha256 = "0deacc1eae93b78e751dfc325d5ace358b7aa7bd728f05cec945c383275046dd",
       },
       {
         path = "deps/json.h",

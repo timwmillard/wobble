@@ -285,6 +285,27 @@ string string_replace_n(arena *a, string s, string from, string to,
                         isize count);
 
 // ---------------------------------------------------------------------------
+// Parsing (no allocation; reads the slice in place, unlike atoi/strtol)
+// ---------------------------------------------------------------------------
+
+// All of these parse ALL of s and return false on failure, leaving *out
+// untouched. Leading/trailing whitespace is a failure — string_trim first.
+//   i64 n;
+//   if (string_to_i64(string_trim(line), &n)) ...
+
+// Base-10 integer, optional leading '+' or '-'. False on empty input, any
+// non-digit byte, or overflow.
+bool string_to_i64(string s, i64 *out);
+// As string_to_i64 but unsigned: an optional leading '+' only ("-0" fails).
+bool string_to_u64(string s, u64 *out);
+
+// Floating point, via strtod on a stack copy (so s must be < 128 bytes).
+// Accepts what strtod does: "1.5", "-2e10", ".5", "inf", "nan", "0x1p3".
+// False on overflow to +/-inf; underflow rounds toward zero and succeeds.
+// The decimal point follows the C locale ('.' unless setlocale changed it).
+bool string_to_f64(string s, f64 *out);
+
+// ---------------------------------------------------------------------------
 // Splitting (no allocation; tokens are slices INTO the input)
 // ---------------------------------------------------------------------------
 
@@ -302,12 +323,35 @@ bool string_cut(string s, string sep, string *before, string *after);
 // yields s whole. Exhaustion is marked by setting s->data to NULL, so a
 // string whose data is NULL yields nothing (string_each_split treats it as
 // "" instead).
+//   string rest = S("a,b,c"), tok;
+//   while (string_split_next(&rest, S(","), &tok))
+//      printf(STR_FMT "\n", STR_ARG(tok));        // a, b, c
+//   // Grab the first field, keep the remainder:
+//   string line = S("GET /index.html HTTP/1.1"), method;
+//   string_split_next(&line, S(" "), &method);    // method = "GET",
+//                                                 // line = "/index.html ..."
 bool string_split_next(string *s, string sep, string *token);
 
-// Loop over the tokens of a string without allocating:
-//   string_each_split(line, S("\n"), contents) { ... line ... }
-// input and sep are evaluated once / per token respectively; loops nest as
-// long as the token names differ.
+// Loop over the tokens of a string without allocating. `tok` names a new
+// `string` variable scoped to the loop body; it is a slice into `input`.
+//   string_each_split(word, S(" "), S("the quick fox")) {
+//      printf("[" STR_FMT "]\n", STR_ARG(word));  // [the] [quick] [fox]
+//   }
+//
+//   // Lines of a file, then comma-separated fields of each line (nested
+//   // loops need distinct token names):
+//   string contents = string_read_file(&a, "data.csv");
+//   string_each_split(line, S("\n"), contents) {
+//      line = string_trim(line);
+//      if (line.len == 0) continue;               // skip blank lines
+//      string_each_split(field, S(","), line) {
+//         printf(STR_FMT "\t", STR_ARG(field));
+//      }
+//      printf("\n");
+//   }
+//
+// break and continue work as in any for loop. input is evaluated once and
+// sep once per token.
 #define string_each_split(tok, sep, input)                                     \
    for (string tok##_rest_ = string_split_init(input), tok;                    \
         string_split_next(&tok##_rest_, (sep), &tok);)
@@ -464,6 +508,8 @@ const char *sb_cstr(string_builder *sb); // null-terminated view
 #define BASE_IMPLEMENTED
 
 #include <ctype.h>
+#include <errno.h>
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -903,6 +949,67 @@ string string_replace_n(arena *a, string s, string from, string to,
    sb_append(&sb, rest);
    const char *data = sb_cstr(&sb);
    return (string){.data = data, .len = sb.len};
+}
+
+// Parsing
+
+// Accumulate s[i..] as base-10 digits into *out, failing if the value would
+// exceed limit. Requires at least one digit.
+static bool base_parse_digits_(string s, usize i, u64 limit, u64 *out) {
+   if (i == s.len)
+      return false; // empty, or a lone sign
+   u64 v = 0;
+   for (; i < s.len; i++) {
+      unsigned d = (unsigned)(unsigned char)s.data[i] - '0';
+      if (d > 9)
+         return false;
+      if (v > (limit - d) / 10)
+         return false; // overflow
+      v = v * 10 + d;
+   }
+   *out = v;
+   return true;
+}
+
+bool string_to_i64(string s, i64 *out) {
+   usize i = 0;
+   bool neg = false;
+   if (i < s.len && (s.data[i] == '-' || s.data[i] == '+'))
+      neg = s.data[i++] == '-';
+   u64 limit = neg ? (u64)INT64_MAX + 1 : (u64)INT64_MAX;
+   u64 v;
+   if (!base_parse_digits_(s, i, limit, &v))
+      return false;
+   if (neg)
+      *out = v == limit ? INT64_MIN : -(i64)v;
+   else
+      *out = (i64)v;
+   return true;
+}
+
+bool string_to_u64(string s, u64 *out) {
+   usize i = (s.len > 0 && s.data[0] == '+') ? 1 : 0;
+   return base_parse_digits_(s, i, UINT64_MAX, out);
+}
+
+bool string_to_f64(string s, f64 *out) {
+   char buf[128];
+   if (s.len == 0 || s.len >= sizeof buf)
+      return false;
+   if (isspace((unsigned char)s.data[0]))
+      return false; // strtod would skip it; we require an exact parse
+   memcpy(buf, s.data, s.len);
+   buf[s.len] = '\0';
+   char *end;
+   int saved_errno = errno;
+   errno = 0;
+   f64 v = strtod(buf, &end);
+   bool overflow = errno == ERANGE && isinf(v);
+   errno = saved_errno;
+   if (end != buf + s.len || overflow)
+      return false;
+   *out = v;
+   return true;
 }
 
 // Split / join
